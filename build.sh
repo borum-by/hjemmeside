@@ -1,5 +1,7 @@
-#!/bin/bash
+#!/bin/sh
 set -e
+exec 9>/tmp/build.lock
+flock 9
 cd /repo
 git fetch origin main
 git reset --hard origin/main

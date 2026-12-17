@@ -40,7 +40,7 @@ docker-compose up -d
 docker-compose exec hugo-webhook git clone https://github.com/borum-by/hjemmeside.git /repo
 
 # Build static web page
-docker-compose exec hugo-webhook bash -c "cd /repo && /app/build.sh"
+docker-compose exec hugo-webhook sh -c "cd /repo && /app/build.sh"
 ```
 
 ## Volume Management
@@ -55,10 +55,10 @@ This setup uses Docker named volumes for better portability:
 To access files in the volumes:
 ```bash
 # Access the repository volume
-docker-compose exec hugo-webhook bash -c "ls -la /repo"
+docker-compose exec hugo-webhook sh -c "ls -la /repo"
 
 # Access the public volume  
-docker-compose exec hugo-webhook bash -c "ls -la /var/www/hugo-public"
+docker-compose exec hugo-webhook sh -c "ls -la /var/www/hugo-public"
 ```
 
 ## How It Works

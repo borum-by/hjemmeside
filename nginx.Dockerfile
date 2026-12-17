@@ -1,5 +1,3 @@
-FROM nginx:1.31
+FROM nginx:1.31-alpine
 
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    rm -rf /var/lib/apt/lists/*
+RUN apk upgrade --no-cache
