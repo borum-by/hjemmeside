@@ -1,7 +1,7 @@
 FROM python:3.13-slim
 
-# Install git and wget
-RUN apt-get update && apt-get install -y \
+# Install git and wget, and apply latest security patches
+RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     git \
     wget \
     && rm -rf /var/lib/apt/lists/*
@@ -12,7 +12,8 @@ RUN wget -O hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.168.0
     dpkg -i hugo.deb && \
     rm hugo.deb
 
-RUN pip install --no-cache-dir Flask==3.1.3 gunicorn==26.2.0 && \
+RUN pip install --no-cache-dir --upgrade pip setuptools>=78.1.1 urllib3>=2.8.0 msgpack>=1.2.3 && \
+    pip install --no-cache-dir Flask==3.1.3 gunicorn==26.2.0 && \
     rm -rf /usr/local/lib/python3.13/ensurepip
 
 WORKDIR /app

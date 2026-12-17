@@ -1,4 +1,4 @@
-FROM nginx:latest
+FROM nginx:1.31
 
 RUN apt-get update && \
     apt-get upgrade -y && \
