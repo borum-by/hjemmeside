@@ -32,7 +32,7 @@ services:
     networks:
       - hugo-net
   cloudflared:
-    image: cloudflare/cloudflared:2026.12.1
+    image: cloudflare/cloudflared:2026.12.2
     container_name: hugo-cloudflared
     restart: unless-stopped
     depends_on:
