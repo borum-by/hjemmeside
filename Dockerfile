@@ -1,6 +1,7 @@
 FROM alpine:3
 
-RUN apk add --no-cache hugo git python3
+RUN apk upgrade --no-cache && \
+    apk add --no-cache hugo git python3
 
 RUN adduser -D -u 10001 app && \
     mkdir -p /repo /var/www/hugo-public && \
