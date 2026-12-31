@@ -1,7 +1,7 @@
 FROM alpine:3
 
 RUN apk upgrade --no-cache && \
-    apk add --no-cache hugo git python3
+    apk add --no-cache hugo git python3 "sqlite-libs>=3.54.1-r2"
 
 RUN adduser -D -u 10001 app && \
     mkdir -p /repo /var/www/hugo-public && \
